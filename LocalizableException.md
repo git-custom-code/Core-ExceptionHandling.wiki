@@ -2,7 +2,7 @@
 
 In order to make debugging exceptions easier from within visual studio, all exceptions that derive from **_LocalizableException_** provide 3 additional properties: 
 * **Context:**  
-  The **_ExceptionContext_** encapsulates the following information, that hopefully will help developers to find the 
+  The **_ExceptionContext_** type encapsulates the following information, that hopefully will help developers to find the 
   location where the exception was thrown more easily and faster:
   * **TypeName:**  
     The name of the type that has thrown the exception
@@ -15,7 +15,9 @@ In order to make debugging exceptions easier from within visual studio, all exce
     The line number inside of the source code file where the exception was thrown (if pdb's are deployed, 
     otherwise null)
   
-  The **_ExceptionContext_**
+  In addition to the above the **_ExceptionContext_** type has an overload for the **_ToString_** method, that will 
+  display its data formatted as _TypeName.MethodName (LineNumber)_ within visual studio's watch windows or tooltips (see 
+  screenshots below).
 * **CausingContexts:**  
 awdawd
 * **CausingExceptions**
