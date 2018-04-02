@@ -1,5 +1,3 @@
-## Improved debugging experience
-
 In order to make debugging exceptions easier from within visual studio, all exceptions that derive from **_LocalizableException_** provide 3 additional properties: 
 * **Context:**  
   The **_ExceptionContext_** type encapsulates the following information, that can help developers to find the 
@@ -20,10 +18,12 @@ In order to make debugging exceptions easier from within visual studio, all exce
   screenshots below).
 * **CausingExceptions**  
   Quiet similar to [GetBaseException](https://docs.microsoft.com/en-us/dotnet/api/system.exception.getbaseexception?view=netcore-2.0#System_Exception_GetBaseException) this property contains the exception's innermost exception that is 
-  not null (or null if no such exception exist). 
+  not null (or null if no such exception exist). Compared to the .NET framework implementation the **_CausingExceptions_** 
+  property is implemented as **_ReadonlyCollection_** in order to support [AggregateException](https://docs.microsoft.com/en-us/dotnet/api/system.aggregateexception?view=netcore-2.0#System_Exception_GetBaseException)s: When two or more awaited tasks have thrown an exception, the collection contains 
+  the innermost exception of each task.  
+  For improved readability the **_ReadonlyCollection_**'s **_ToString_** overload will display the first element inside of 
+  visual studio's watch windows, if the collection contains only one element (see screenshots below).
 * **CausingContexts:**  
-awdawd
-
-
+  This is a collection of **_ExceptionContext_**s for each **_CausingException_**.
 
 ![image](https://user-images.githubusercontent.com/15171480/38167898-18635558-353f-11e8-904f-85e181e74a03.png)
