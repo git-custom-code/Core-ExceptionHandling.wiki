@@ -1,3 +1,5 @@
+## For exceptions derived from LocalizableException
+
 In order to make debugging exceptions easier from within visual studio, all exceptions that derive from **_LocalizableException_** provide 3 additional properties: 
 * **Context:**  
   The **_ExceptionContext_** type encapsulates the following information, that can help developers to find the 
@@ -27,3 +29,9 @@ In order to make debugging exceptions easier from within visual studio, all exce
   This is a collection of **_ExceptionContext_**s for each **_CausingException_**.
 
 ![image](https://user-images.githubusercontent.com/15171480/38167898-18635558-353f-11e8-904f-85e181e74a03.png)
+
+![image](https://user-images.githubusercontent.com/15171480/38206194-c7b32e3c-36a9-11e8-96ce-41b911c77346.png)
+
+## For other exceptions
+
+All other exceptions can use one of the following extension methods to obtain the same information at runtime: **_GetContext_**, **_GetCausingExceptions_** and **_GetCausingContexts_** (note that the above mentioned **_LocalizableException_** properties use those extension methods internally).
